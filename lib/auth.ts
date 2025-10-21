@@ -65,7 +65,7 @@ export async function createUser(data: {
     const response = await cosmic.objects.insertOne({
       type: 'users',
       title: data.full_name,
-      slug: data.email.split('@')[0].toLowerCase(),
+      slug: (data.email.split('@')[0] ?? 'user').toLowerCase(),
       metadata: {
         full_name: data.full_name,
         email: data.email,
